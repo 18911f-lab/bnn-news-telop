@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ニュース速報テロップ 再生コントロール</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--win:#d4d0c8;--light:#fff;--dark:#808080;--darkest:#404040;--blue:#0623f2}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"MS UI Gothic","Yu Gothic UI",Meiryo,sans-serif;font-size:12px;background:var(--win);user-select:none}button,input,select{font:inherit}button{background:#e0dfd8;border:2px outset #fff;padding:4px 10px}button:active{border-style:inset}.app{min-height:100vh;border:1px solid var(--darkest);display:flex;flex-direction:column}.title{height:24px;color:#fff;font-weight:bold;padding:4px 8px;background:linear-gradient(90deg,#0a246a,#a6caf0)}.main{flex:1;padding:8px;display:flex;flex-direction:column;gap:8px}fieldset{border:2px groove #fff;margin:0;padding:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.row{display:flex;align-items:center;gap:6px}.row label{min-width:75px;text-align:right}input[type=text],select{flex:1;min-width:0;border:2px inset #fff;padding:3px;background:#fff}input[type=color]{width:56px;height:24px}.actions{display:flex;gap:8px;flex-wrap:wrap}.monitor{flex:1}.view{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#13ff07;border:2px inset #fff}.view.checker{background:repeating-conic-gradient(#bbb 0 25%,#eee 0 50%) 0/24px 24px}.view.white{background:#fff}.view.black{background:#000}.view.transparent{background:transparent}.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;font-family:"Noto Sans JP","Yu Gothic",sans-serif;font-weight:800;color:#fff;overflow:hidden}.logoSmall{position:absolute;left:38px;top:26px;width:174px;height:164px;background:var(--blue);text-align:center}.logoSmall strong{display:block;font-size:66px;line-height:1.15}.logoSmall span{display:block;font-size:45px}.name{position:absolute;left:962px;top:943px;transform:translate(-50%,-50%);width:492px;height:134px;background:var(--blue);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.namePost{font-size:26px;color:#d0d8ff}.nameMain{font-size:62px}.tab{position:absolute;left:0;top:835px;width:500px;height:75px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:48px}.bar{position:absolute;left:0;top:910px;width:1920px;height:170px;background:var(--blue);display:flex;align-items:center;justify-content:center;padding:0 60px}.bar span{font-size:88px;white-space:nowrap}.status{height:24px;padding:4px 8px;border-top:1px solid var(--dark);display:flex;gap:12px}.clean .app>*:not(.main){display:none}.clean .main{padding:0}.clean fieldset,.clean .status{display:none}.clean .view{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;border:0}.clean .stage{position:absolute}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="title">ニュース速報テロップ 再生コントロール Ver 1.3.0</div>
+<div class="main">
+<fieldset><legend>表示文字列設定</legend><div class="grid">
+<div class="row"><label>見出上段</label><input id="l1" type="text" value="速報"></div>
+<div class="row"><label>見出下段</label><input id="l2" type="text" value="ニュース"></div>
+<div class="row"><label>肩書所属</label><input id="post" type="text" value="解説委員"></div>
+<div class="row"><label>氏名表記</label><input id="name" type="text" value="報道 太郎"></div>
+<div class="row"><label>分類タグ</label><input id="tab" type="text" value="ニュース速報"></div>
+<div class="row"><label>大見出し</label><input id="bar" type="text" value="全国各地で厳しい寒さ 都心でも初雪を観測"></div>
+</div></fieldset>
+<fieldset><legend>再生・映像制御</legend><div class="grid"><div class="row"><label>基調色</label><input id="color" type="color" value="#0623f2"></div><div class="row"><label>表示背景</label><select id="bg"><option value="green">緑地</option><option value="checker">格子</option><option value="white">白背景</option><option value="black">黒背景</option><option value="transparent">透過確認用</option></select></div></div><div class="actions" style="margin-top:8px"><button id="play">▶ 再生開始</button><button id="stop">■ 停止</button><label><input id="loop" type="checkbox"> 連続再生</label><button id="fullscreen">フルスクリーン</button><button id="obs">OBS用URLをコピー</button></div></fieldset>
+<div class="monitor"><div class="view" id="view"><div class="stage" id="stage"><div class="logoSmall"><strong id="s1">速報</strong><span id="s2">ニュース</span></div><div class="name"><div class="namePost" id="tpost">解説委員</div><div class="nameMain" id="tname">報道 太郎</div></div><div class="tab" id="ttab">ニュース速報</div><div class="bar" id="tbar"><span id="tbarText">全国各地で厳しい寒さ 都心でも初雪を観測</span></div></div></div></div>
+</div><div class="status"><span id="status">状態: 待機中</span><span>解像度: 1920×1080</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), stage=$('stage'),view=$('view');let timer,animations=[];
+function fit(){const w=view.clientWidth,h=view.clientHeight,s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`}
+function update(){ $('s1').textContent=$('l1').value;$('s2').textContent=$('l2').value;$('tpost').textContent=$('post').value;$('tname').textContent=$('name').value;$('ttab').textContent=$('tab').value;$('tbarText').textContent=$('bar').value;document.documentElement.style.setProperty('--blue',$('color').value); }
+['l1','l2','post','name','tab','bar','color'].forEach(id=>$(id).addEventListener('input',update));
+$('bg').onchange=()=>{view.className='view '+$('bg').value};
+function animate(){animations.forEach(a=>a.cancel());animations=[];$('status').textContent='状態: 再生中';const els=[document.querySelector('.logoSmall'),document.querySelector('.name'),document.querySelector('.tab'),document.querySelector('.bar')];els.forEach((el,i)=>{animations.push(el.animate([{opacity:0,transform:i===0?'scale(.2)':'translateY(30px)'},{opacity:1,transform:'none'}],{duration:700+i*150,delay:i*900,fill:'both',easing:'ease-out'}))});clearTimeout(timer);if($('loop').checked)timer=setTimeout(animate,14500)}
+$('play').onclick=animate;$('stop').onclick=()=>{animations.forEach(a=>a.cancel());animations=[];clearTimeout(timer);$('status').textContent='状態: 停止中'};$('loop').onchange=()=>{$('loop').checked&&animate()};
+$('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('obs').onclick=()=>{const u=location.href.split('#')[0]+'#clean';navigator.clipboard?.writeText(u).then(()=>alert('OBS用URLをコピーしました:\n'+u)).catch(()=>prompt('OBS用URL',u))};
+addEventListener('hashchange',()=>document.body.classList.toggle('clean',location.hash==='#clean'));addEventListener('resize',fit);new ResizeObserver(fit).observe(view);update();fit();document.body.classList.toggle('clean',location.hash==='#clean');
+</script>
+</body>
+</html>
