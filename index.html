@@ -2,41 +2,1162 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ニュース速報テロップ 再生コントロール</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;800&amp;display=swap" rel="stylesheet">
+<title>ニュース速報テロップ 再生ｺﾝﾄﾛｰﾙ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--win:#d4d0c8;--light:#fff;--dark:#808080;--darkest:#404040;--blue:#0623f2}
-*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"MS UI Gothic","Yu Gothic UI",Meiryo,sans-serif;font-size:12px;background:var(--win);user-select:none}button,input,select{font:inherit}button{background:#e0dfd8;border:2px outset #fff;padding:4px 10px}button:active{border-style:inset}.app{min-height:100vh;border:1px solid var(--darkest);display:flex;flex-direction:column}.title{height:24px;color:#fff;font-weight:bold;padding:4px 8px;background:linear-gradient(90deg,#0a246a,#a6caf0)}.main{flex:1;padding:8px;display:flex;flex-direction:column;gap:8px}fieldset{border:2px groove #fff;margin:0;padding:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.row{display:flex;align-items:center;gap:6px}.row label{min-width:75px;text-align:right}input[type=text],select{flex:1;min-width:0;border:2px inset #fff;padding:3px;background:#fff}input[type=color]{width:56px;height:24px}.actions{display:flex;gap:8px;flex-wrap:wrap}.monitor{flex:1}.view{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#13ff07;border:2px inset #fff}.view.checker{background:repeating-conic-gradient(#bbb 0 25%,#eee 0 50%) 0/24px 24px}.view.white{background:#fff}.view.black{background:#000}.view.transparent{background:transparent}.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;font-family:"Noto Sans JP","Yu Gothic",sans-serif;font-weight:800;color:#fff;overflow:hidden}.logoSmall{position:absolute;left:38px;top:26px;width:174px;height:164px;background:var(--blue);text-align:center}.logoSmall strong{display:block;font-size:66px;line-height:1.15}.logoSmall span{display:block;font-size:45px}.name{position:absolute;left:962px;top:943px;transform:translate(-50%,-50%);width:492px;height:134px;background:var(--blue);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.namePost{font-size:26px;color:#d0d8ff}.nameMain{font-size:62px}.tab{position:absolute;left:0;top:835px;width:500px;height:75px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:48px}.bar{position:absolute;left:0;top:910px;width:1920px;height:170px;background:var(--blue);display:flex;align-items:center;justify-content:center;padding:0 60px}.bar span{font-size:88px;white-space:nowrap}.status{height:24px;padding:4px 8px;border-top:1px solid var(--dark);display:flex;gap:12px}.clean .app>*:not(.main){display:none}.clean .main{padding:0}.clean fieldset,.clean .status{display:none}.clean .view{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;border:0}.clean .stage{position:absolute}
+/* 10年前の個人開発・業務ソフト風クラシックスタイル */
+:root {
+  box-sizing: border-box;
+  --win-bg: #d4d0c8;
+  --win-btn: #e0dfd8;
+  --win-text: #000000;
+  --border-light: #ffffff;
+  --border-dark: #808080;
+  --border-darkest: #404040;
+}
+*, *:before, *:after { box-sizing: inherit; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--win-bg);
+  color: var(--win-text);
+  font-family: "MS UI Gothic", "MS PGothic", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+body.clean {
+  background: transparent !important;
+}
+
+/* メインウィンドウ枠 */
+.app-window {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-darkest);
+  border-bottom: 1px solid var(--border-darkest);
+}
+
+/* ウィンドウタイトルバー */
+.title-bar {
+  background: linear-gradient(90deg, #0a246a 0%, #a6caf0 100%);
+  color: #ffffff;
+  padding: 3px 6px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.5px;
+}
+.title-bar-buttons {
+  display: flex;
+  gap: 2px;
+}
+.title-btn {
+  width: 16px;
+  height: 14px;
+  background: var(--win-bg);
+  color: #000;
+  font-size: 9px;
+  line-height: 12px;
+  text-align: center;
+  border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-darkest);
+  border-bottom: 1px solid var(--border-darkest);
+  cursor: pointer;
+  padding: 0;
+}
+.title-btn:active {
+  border-top: 1px solid var(--border-darkest);
+  border-left: 1px solid var(--border-darkest);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* メニューバー */
+.menu-bar {
+  display: flex;
+  background: var(--win-bg);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 1px 2px;
+  gap: 2px;
+  position: relative;
+}
+.menu-item-wrap {
+  position: relative;
+}
+.menu-item {
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.menu-item:hover, .menu-item.open {
+  background: #0a246a;
+  color: #ffffff;
+}
+
+/* ドロップダウンメニュー */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--win-bg);
+  border-top: 1px solid var(--border-light);
+  border-left: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-darkest);
+  border-bottom: 1px solid var(--border-darkest);
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.25);
+  min-width: 160px;
+  z-index: 10000;
+  padding: 1px;
+}
+.menu-item-wrap.open .dropdown-menu {
+  display: block;
+}
+.menu-action {
+  padding: 3px 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  color: #000000;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.menu-action:hover {
+  background: #0a246a;
+  color: #ffffff;
+}
+.menu-divider {
+  height: 1px;
+  background: var(--border-dark);
+  border-bottom: 1px solid var(--border-light);
+  margin: 2px 1px;
+}
+
+/* 操作盤・メインエリア */
+.main-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 6px;
+}
+
+/* グループボックス (fieldset) */
+fieldset {
+  border-top: 2px groove var(--border-light);
+  border-left: 2px groove var(--border-light);
+  border-right: 2px groove var(--border-light);
+  border-bottom: 2px groove var(--border-light);
+  margin: 0;
+  padding: 8px 10px;
+}
+legend {
+  padding: 0 4px;
+  font-weight: bold;
+  color: #000;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.field-row label {
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: right;
+}
+
+/* Windowsクラシック風インプット・セレクト */
+input[type="text"], select {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 2px 4px;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  background: #ffffff;
+  color: #000000;
+  border-radius: 0;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+input[type="text"]:focus, select:focus {
+  background: #ffffe0;
+}
+
+input[type="color"] {
+  width: 50px;
+  height: 22px;
+  padding: 0;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  background: #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* クラシック3D立体ボタン */
+button {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  background: var(--win-btn);
+  color: #000000;
+  padding: 3px 12px;
+  border-top: 2px solid var(--border-light);
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-darkest);
+  border-bottom: 2px solid var(--border-darkest);
+  border-radius: 0;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+}
+button:hover {
+  background: #ecebe4;
+}
+button:active {
+  border-top: 2px solid var(--border-darkest);
+  border-left: 2px solid var(--border-darkest);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+  padding: 4px 11px 2px 13px;
+}
+button:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 var(--border-light);
+  cursor: not-allowed;
+}
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* プレビューモニターコンテナ */
+.monitor-frame {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.monitor-header {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 4px;
+  background: #808080;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+}
+
+.view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-top: 2px solid var(--border-darkest);
+  border-left: 2px solid var(--border-darkest);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.view[data-bg="green"] { background: #13ff07; }
+.view[data-bg="checker"] { background: repeating-conic-gradient(#bbb 0 25%, #eee 0 50%) 0 0 / 24px 24px; }
+.view[data-bg="white"] { background: #ffffff; }
+.view[data-bg="black"] { background: #000000; }
+.view[data-bg="none"] { background: transparent; }
+
+/* ステータスバー */
+.status-bar {
+  display: flex;
+  background: var(--win-bg);
+  border-top: 1px solid var(--border-dark);
+  padding: 2px 4px;
+  gap: 4px;
+}
+.status-inset {
+  border-top: 1px solid var(--border-dark);
+  border-left: 1px solid var(--border-dark);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 1px 6px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.status-main {
+  flex: 1;
+}
+
+/* OBS/cleanモード時 */
+body.clean .app-window,
+body.clean .title-bar,
+body.clean .menu-bar,
+body.clean fieldset,
+body.clean .status-bar,
+body.clean .monitor-header {
+  display: none !important;
+}
+body.clean .view {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border: none;
+}
+
+/* テロップステージ内部 */
+.stage {
+  --blue: #0623f2;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+}
+.stage * { box-sizing: border-box; }
+.big { position: absolute; left: 960px; top: 540px; width: 0; height: 0; }
+.big > * { position: absolute; left: 0; top: 0; }
+.orb { border: 0 solid var(--blue); transform: translate(-50%, -50%); }
+.stripes { width: 736px; height: 736px; transform: translate(-50%, -50%); background: repeating-linear-gradient(to bottom, transparent 0 16px, rgba(0, 0, 80, 0.35) 16px 26px); }
+.slash { width: 4px; height: 360px; background: #ffffff; }
+.bnn, .news { white-space: nowrap; line-height: 1; text-align: center; }
+.bnn { font-size: 280px; }
+.news { font-size: 190px; }
+.small { position: absolute; left: 38px; top: 26px; width: 174px; height: 164px; background: var(--blue); }
+.small .bnn, .small .news { position: absolute; left: 50%; top: 50%; }
+.small .bnn { font-size: 66px; transform: translate(-50%, -50%) translateY(-26px); }
+.small .news { font-size: 45px; transform: translate(-50%, -50%) translateY(31px); }
+
+/* 氏名テロップ */
+.name {
+  position: absolute;
+  left: 962px;
+  top: 943px;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.name-post {
+  font-size: 26px;
+  color: #d0d8ff;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.name-main {
+  font-size: 62px;
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* 見出し大帯 */
+.barwrap {
+  position: absolute;
+  left: 0;
+  top: 910px;
+  width: 1920px;
+  height: 170px;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60px;
+  overflow: hidden;
+}
+.barwrap span {
+  flex: none;
+  white-space: nowrap;
+  font-size: 88px;
+  font-weight: 800;
+}
+
+/* 分類タブ */
+.tab {
+  position: absolute;
+  left: 0;
+  top: 835px;
+  width: 500px;
+  height: 75px;
+  background: #ffffff;
+  color: var(--blue);
+  font-size: 48px;
+  font-weight: 800;
+  border-radius: 0 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  overflow: hidden;
+}
+.tab span {
+  flex: none;
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="title">ニュース速報テロップ 再生コントロール Ver 1.3.0</div>
-<div class="main">
-<fieldset><legend>表示文字列設定</legend><div class="grid">
-<div class="row"><label>見出上段</label><input id="l1" type="text" value="速報"></div>
-<div class="row"><label>見出下段</label><input id="l2" type="text" value="ニュース"></div>
-<div class="row"><label>肩書所属</label><input id="post" type="text" value="解説委員"></div>
-<div class="row"><label>氏名表記</label><input id="name" type="text" value="報道 太郎"></div>
-<div class="row"><label>分類タグ</label><input id="tab" type="text" value="ニュース速報"></div>
-<div class="row"><label>大見出し</label><input id="bar" type="text" value="全国各地で厳しい寒さ 都心でも初雪を観測"></div>
-</div></fieldset>
-<fieldset><legend>再生・映像制御</legend><div class="grid"><div class="row"><label>基調色</label><input id="color" type="color" value="#0623f2"></div><div class="row"><label>表示背景</label><select id="bg"><option value="green">緑地</option><option value="checker">格子</option><option value="white">白背景</option><option value="black">黒背景</option><option value="transparent">透過確認用</option></select></div></div><div class="actions" style="margin-top:8px"><button id="play">▶ 再生開始</button><button id="stop">■ 停止</button><label><input id="loop" type="checkbox"> 連続再生</label><button id="fullscreen">フルスクリーン</button><button id="obs">OBS用URLをコピー</button></div></fieldset>
-<div class="monitor"><div class="view" id="view"><div class="stage" id="stage"><div class="logoSmall"><strong id="s1">速報</strong><span id="s2">ニュース</span></div><div class="name"><div class="namePost" id="tpost">解説委員</div><div class="nameMain" id="tname">報道 太郎</div></div><div class="tab" id="ttab">ニュース速報</div><div class="bar" id="tbar"><span id="tbarText">全国各地で厳しい寒さ 都心でも初雪を観測</span></div></div></div></div>
-</div><div class="status"><span id="status">状態: 待機中</span><span>解像度: 1920×1080</span></div>
+
+<div class="app-window">
+  <!-- ウィンドウタイトルバー -->
+  <div class="title-bar">
+    <span>ニュース速報テロップ 再生ｺﾝﾄﾛｰﾙ Ver 1.3.0</span>
+    <div class="title-bar-buttons">
+      <button class="title-btn" id="btnMin" title="最小化">_</button>
+      <button class="title-btn" id="btnMax" title="全画面プレビュー">□</button>
+      <button class="title-btn" id="btnClose" title="初期化">×</button>
+    </div>
+  </div>
+
+  <!-- メニューバー -->
+  <div class="menu-bar">
+    <div class="menu-item-wrap">
+      <div class="menu-item" data-menu="mFile">ファイル(F)</div>
+      <div class="dropdown-menu" id="mFile">
+        <div class="menu-action" id="actReset">設定初期化(R)</div>
+        <div class="menu-action" id="actSave">映像記録保存(S)</div>
+        <div class="menu-action" id="actSaveIcon">アイコン画像出力(I)</div>
+        <div class="menu-divider"></div>
+        <div class="menu-action" id="actObsCopy">OBS配信用URL生成(O)</div>
+      </div>
+    </div>
+    <div class="menu-item-wrap">
+      <div class="menu-item" data-menu="mPlay">再生制御(C)</div>
+      <div class="dropdown-menu" id="mPlay">
+        <div class="menu-action" id="actPlay">再生開始(P)</div>
+        <div class="menu-action" id="actStop">再生停止(S)</div>
+        <div class="menu-divider"></div>
+        <div class="menu-action" id="actToggleLoop">連続再生切替(L)</div>
+      </div>
+    </div>
+    <div class="menu-item-wrap">
+      <div class="menu-item" data-menu="mView">表示設定(V)</div>
+      <div class="dropdown-menu" id="mView">
+        <div class="menu-action" id="actBgGreen">背景: 緑地(クロマキー)</div>
+        <div class="menu-action" id="actBgChecker">背景: 格子(透過確認)</div>
+        <div class="menu-action" id="actBgWhite">背景: 白背景</div>
+        <div class="menu-action" id="actBgBlack">背景: 黒背景</div>
+        <div class="menu-divider"></div>
+        <div class="menu-action" id="actFullscreen">フルスクリーン表示(F)</div>
+      </div>
+    </div>
+    <div class="menu-item-wrap">
+      <div class="menu-item" data-menu="mHelp">ヘルプ(H)</div>
+      <div class="dropdown-menu" id="mHelp">
+        <div class="menu-action" id="actAbout">バージョン情報(A)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-workspace">
+    <!-- 文字列設定パネル -->
+    <fieldset>
+      <legend>表示文字列設定</legend>
+      <div class="panel-grid">
+        <div class="field-row">
+          <label for="iL1">見出上段:</label>
+          <input type="text" id="iL1" value="速報">
+        </div>
+        <div class="field-row">
+          <label for="iL2">見出下段:</label>
+          <input type="text" id="iL2" value="ニュース">
+        </div>
+        <div class="field-row">
+          <label for="iPost">肩書所属:</label>
+          <input type="text" id="iPost" value="解説委員">
+        </div>
+        <div class="field-row">
+          <label for="iName">氏名表記:</label>
+          <input type="text" id="iName" value="報道 太郎">
+        </div>
+        <div class="field-row">
+          <label for="iTab">分類タグ:</label>
+          <input type="text" id="iTab" value="ニュース速報">
+        </div>
+        <div class="field-row" style="grid-column: 2 / -1;">
+          <label for="iBar">大見出し:</label>
+          <input type="text" id="iBar" value="全国各地で厳しい寒さ 都心でも初雪を観測">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 描画・再生制御パネル -->
+    <fieldset>
+      <legend>再生・映像制御</legend>
+      <div class="panel-grid">
+        <div class="field-row">
+          <label for="iCol">基調色:</label>
+          <input type="color" id="iCol" value="#0623f2">
+        </div>
+        <div class="field-row">
+          <label for="iBg">表示背景:</label>
+          <select id="iBg">
+            <option value="green">緑地 (クロマキー)</option>
+            <option value="checker">格子 (透過確認)</option>
+            <option value="white">白背景</option>
+            <option value="black">黒背景</option>
+          </select>
+        </div>
+        <div class="action-bar" style="grid-column: 1 / -1;">
+          <button id="bPlay">▶ 再生開始</button>
+          <button id="bStop">■ 停止</button>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="iLoop">連続再生 (ループ)
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 録画・ファイル出力パネル -->
+    <fieldset>
+      <legend>記録・画像出力</legend>
+      <div class="action-bar">
+        <div class="field-row">
+          <label for="iFmt">出力形式:</label>
+          <select id="iFmt">
+            <option value="webm">WebM形式 (透過対応)</option>
+            <option value="mp4">MP4形式 (背景合成)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="iRecBg">背景指定:</label>
+          <select id="iRecBg">
+            <option value="none">透過</option>
+            <option value="#13ff07">緑地 (#13ff07)</option>
+            <option value="#ffffff">白 (#ffffff)</option>
+            <option value="#000000">黒 (#000000)</option>
+          </select>
+        </div>
+        <button id="bRec">動画記録 (保存)</button>
+        <button id="bIcon" style="background:#e8edf8;">アイコン画像出力 (PNG)</button>
+      </div>
+    </fieldset>
+
+    <!-- 主出力モニター -->
+    <div class="monitor-frame">
+      <div class="monitor-header">
+        <span>主出力モニタ (1920×1080 縮小表示)</span>
+        <span>比率 16:9</span>
+      </div>
+      <div class="view" id="view" data-bg="green">
+        <div class="stage" id="stage">
+          <!-- 大ロゴ演出要素 -->
+          <div class="big" id="big">
+            <div class="orb" id="orb"></div>
+            <div class="stripes" id="stripes"></div>
+            <div class="slash" id="slash"></div>
+            <div class="bnn" id="bnn">速報</div>
+            <div class="news" id="news">ニュース</div>
+          </div>
+          <!-- 小ロゴ演出要素 (左上アイコン) -->
+          <div class="small" id="small">
+            <div class="bnn" id="sBnn">速報</div>
+            <div class="news" id="sNews">ニュース</div>
+          </div>
+          <!-- 氏名テロップ (肩書 + 氏名) -->
+          <div class="name" id="name">
+            <div class="name-post" id="tPost">解説委員</div>
+            <div class="name-main" id="tName">報道 太郎</div>
+          </div>
+          <!-- 分類タグ -->
+          <div class="tab" id="tab"><span id="tTab">ニュース速報</span></div>
+          <!-- 見出し大帯 -->
+          <div class="barwrap" id="bar"><span id="tBar">全国各地で厳しい寒さ 都心でも初雪を観測</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ステータスバー -->
+  <div class="status-bar">
+    <div class="status-inset status-main" id="recSt">状態: 待機中</div>
+    <div class="status-inset">解像度: 1920x1080</div>
+    <div class="status-inset">フレームレート: 30fps</div>
+    <div class="status-inset">自動文字縮小: 有効</div>
+    <div class="status-inset">OBS透過: #clean 対応</div>
+  </div>
 </div>
+
 <script>
-const $=id=>document.getElementById(id), stage=$('stage'),view=$('view');let timer,animations=[];
-function fit(){const w=view.clientWidth,h=view.clientHeight,s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`}
-function update(){ $('s1').textContent=$('l1').value;$('s2').textContent=$('l2').value;$('tpost').textContent=$('post').value;$('tname').textContent=$('name').value;$('ttab').textContent=$('tab').value;$('tbarText').textContent=$('bar').value;document.documentElement.style.setProperty('--blue',$('color').value); }
-['l1','l2','post','name','tab','bar','color'].forEach(id=>$(id).addEventListener('input',update));
-$('bg').onchange=()=>{view.className='view '+$('bg').value};
-function animate(){animations.forEach(a=>a.cancel());animations=[];$('status').textContent='状態: 再生中';const els=[document.querySelector('.logoSmall'),document.querySelector('.name'),document.querySelector('.tab'),document.querySelector('.bar')];els.forEach((el,i)=>{animations.push(el.animate([{opacity:0,transform:i===0?'scale(.2)':'translateY(30px)'},{opacity:1,transform:'none'}],{duration:700+i*150,delay:i*900,fill:'both',easing:'ease-out'}))});clearTimeout(timer);if($('loop').checked)timer=setTimeout(animate,14500)}
-$('play').onclick=animate;$('stop').onclick=()=>{animations.forEach(a=>a.cancel());animations=[];clearTimeout(timer);$('status').textContent='状態: 停止中'};$('loop').onchange=()=>{$('loop').checked&&animate()};
-$('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-$('obs').onclick=()=>{const u=location.href.split('#')[0]+'#clean';navigator.clipboard?.writeText(u).then(()=>alert('OBS用URLをコピーしました:\n'+u)).catch(()=>prompt('OBS用URL',u))};
-addEventListener('hashchange',()=>document.body.classList.toggle('clean',location.hash==='#clean'));addEventListener('resize',fit);new ResizeObserver(fit).observe(view);update();fit();document.body.classList.toggle('clean',location.hash==='#clean');
+// 制御スクリプト
+const $ = id => document.getElementById(id);
+let anims = [], timer, BLUE = '#0623f2';
+const tf = (y, r, s) => `translate(-50%,-50%) translateY(${y}px) rotate(${r}deg) scale(${s})`;
+
+function tl(el, frames) {
+  const D = frames[frames.length - 1][0];
+  const kf = frames.map(([t, p]) => ({ offset: t / D, ...p }));
+  anims.push(el.animate(kf, { duration: D * 1000, fill: 'both', easing: 'linear' }));
+}
+
+function build() {
+  const B = BLUE, T = B + '00';
+  const o = (w, h, bw, r, bg = T) => ({ width: w + 'px', height: h + 'px', borderWidth: bw + 'px', borderRadius: r + 'px', backgroundColor: bg });
+
+  // 大ロゴ演出
+  tl($('orb'), [
+    [0, o(0, 0, 0, 0)],
+    [0.1, o(0, 0, 65, 0)],
+    [0.2, o(130, 130, 65, 65)],
+    [0.33, o(150, 150, 62, 75)],
+    [0.5, o(300, 300, 45, 150)],
+    [1, o(300, 300, 45, 150)],
+    [1.17, o(330, 330, 45, 165, B)],
+    [1.33, o(507, 530, 0, 70, B)],
+    [1.5, o(736, 736, 0, 0, B)],
+    [3.7, o(736, 736, 0, 0, B)]
+  ]);
+
+  const sl = s => 'translate(-50%,-50%) rotate(45deg) scaleY(' + s + ')';
+  tl($('slash'), [
+    [0, { opacity: 0, transform: sl(0) }],
+    [0.6, { opacity: 0, transform: sl(0) }],
+    [0.7, { opacity: 1, transform: sl(1) }],
+    [0.95, { opacity: 0, transform: sl(1) }]
+  ]);
+
+  tl($('bnn'), [
+    [0, { opacity: 0, transform: tf(0, -18, 0.5) }],
+    [0.8, { opacity: 0, transform: tf(0, -18, 0.5) }],
+    [0.86, { opacity: 1, transform: tf(0, -18, 0.55) }],
+    [1, { opacity: 1, transform: tf(0, -15, 0.9) }],
+    [1.17, { opacity: 1, transform: tf(0, 0, 0.95) }],
+    [1.33, { opacity: 1, transform: tf(-77, 0, 0.9) }],
+    [1.5, { opacity: 1, transform: tf(-110, 0, 1) }],
+    [3.7, { opacity: 1, transform: tf(-110, 0, 1) }]
+  ]);
+
+  tl($('news'), [
+    [0, { opacity: 0, color: '#8da0ff', transform: tf(116, 0, 0.7) }],
+    [1.25, { opacity: 0, color: '#8da0ff', transform: tf(116, 0, 0.7) }],
+    [1.33, { opacity: 1, color: '#8da0ff', transform: tf(116, 0, 0.7) }],
+    [1.5, { opacity: 1, color: '#ffffff', transform: tf(132, 0, 1) }],
+    [3.7, { opacity: 1, color: '#ffffff', transform: tf(132, 0, 1) }]
+  ]);
+
+  const hid = 'inset(0 100% 0 0)', vis = 'inset(0 0% 0 0)';
+  tl($('stripes'), [
+    [0, { clipPath: hid, opacity: 1, backgroundPosition: '0 0' }],
+    [1.6, { clipPath: hid, opacity: 1, backgroundPosition: '0 0' }],
+    [2, { clipPath: vis, opacity: 1, backgroundPosition: '0 0' }],
+    [2.8, { clipPath: vis, opacity: 1, backgroundPosition: '0 80px' }],
+    [3, { clipPath: vis, opacity: 0, backgroundPosition: '0 90px' }]
+  ]);
+
+  tl($('big'), [
+    [0, { transform: 'scale(1)' }],
+    [1.5, { transform: 'scale(1)' }],
+    [3, { transform: 'scale(1.09)' }],
+    [3.7, { transform: 'scale(1.09)' }]
+  ]);
+
+  tl($('big'), [
+    [0, { opacity: 1 }],
+    [3.2, { opacity: 1 }],
+    [3.7, { opacity: 0 }]
+  ]);
+
+  // 左上コーナーロゴ演出
+  const H = { opacity: 0, transform: 'scale(0) rotate(-120deg)', borderRadius: '50%' };
+  tl($('small'), [
+    [0, H],
+    [5.75, H],
+    [5.8, { opacity: 1, transform: 'scale(.15) rotate(-120deg)', borderRadius: '50%' }],
+    [6, { opacity: 1, transform: 'scale(.8) rotate(-30deg)', borderRadius: '35%' }],
+    [6.35, { opacity: 1, transform: 'scale(1) rotate(0deg)', borderRadius: '0%' }]
+  ]);
+
+  // 氏名テロップ演出
+  const n = (w, h, r) => ({ width: w + 'px', height: h + 'px', borderRadius: r + 'px' });
+  tl($('name'), [
+    [0, n(0, 0, 0)],
+    [7, n(0, 0, 0)],
+    [7.05, n(6, 6, 3)],
+    [7.25, n(40, 40, 20)],
+    [7.5, n(126, 53, 26)],
+    [7.75, n(330, 100, 0)],
+    [8, n(492, 134, 0)]
+  ]);
+  tl($('tName'), [[0, { opacity: 0 }], [7.6, { opacity: 0 }], [8, { opacity: 1 }]]);
+  tl($('tPost'), [[0, { opacity: 0 }], [7.6, { opacity: 0 }], [8, { opacity: 1 }]]);
+  tl($('name'), [[0, { opacity: 1 }], [9.75, { opacity: 1 }], [10, { opacity: 0 }]]);
+
+  // 見出し帯演出
+  const c = r => ({ clipPath: `inset(0 ${r}% 0 0)` });
+  tl($('bar'), [
+    [0, c(100)],
+    [10, c(100)],
+    [10.03, c(99.8)],
+    [10.25, c(80.2)],
+    [10.5, c(54.4)],
+    [10.75, c(0)]
+  ]);
+  tl($('tBar'), [[0, { opacity: 0 }], [10.6, { opacity: 0 }], [10.9, { opacity: 1 }]]);
+  tl($('tab'), [
+    [0, { clipPath: 'inset(100% 0 0 0)' }],
+    [10.5, { clipPath: 'inset(100% 0 0 0)' }],
+    [10.75, { clipPath: 'inset(0 0 0 0)' }]
+  ]);
+}
+
+function play() {
+  anims.forEach(a => a.cancel());
+  anims = [];
+  clearTimeout(timer);
+  fitAll();
+  build();
+  $('recSt').textContent = '状態: 再生中';
+  if ($('iLoop').checked) {
+    timer = setTimeout(play, 14500);
+  } else {
+    timer = setTimeout(() => {
+      $('recSt').textContent = '状態: 待機中 (再生終了)';
+    }, 14000);
+  }
+}
+
+function stop() {
+  anims.forEach(a => a.cancel());
+  anims = [];
+  clearTimeout(timer);
+  $('recSt').textContent = '状態: 停止中';
+}
+
+function fit() {
+  const v = $('view'), w = v.clientWidth, h = v.clientHeight, s = Math.min(w / 1920, h / 1080);
+  $('stage').style.transform = `translate(${(w - 1920 * s) / 2}px,${(h - 1080 * s) / 2}px) scale(${s})`;
+}
+
+function mode() {
+  const clean = location.hash === '#clean';
+  document.body.classList.toggle('clean', clean);
+  $('view').dataset.bg = clean ? 'none' : $('iBg').value;
+  fit();
+}
+
+// 文字サイズ自動縮小（はみ出し防止）
+function fitText(el, baseSize, maxPx) {
+  if (!el) return;
+  el.style.fontSize = baseSize + 'px';
+  const w = el.offsetWidth;
+  if (w > maxPx && maxPx > 0) {
+    const newSize = Math.max(14, Math.floor(baseSize * (maxPx / w)));
+    el.style.fontSize = newSize + 'px';
+  }
+}
+
+function fitLogo() {
+  $('bnn').textContent = $('sBnn').textContent = $('iL1').value;
+  $('news').textContent = $('sNews').textContent = $('iL2').value;
+  fitText($('bnn'), 280, 660);
+  fitText($('news'), 190, 660);
+  fitText($('sBnn'), 66, 150);
+  fitText($('sNews'), 45, 150);
+}
+
+function fitAll() {
+  fitLogo();
+  fitText($('tPost'), 26, 440);
+  fitText($('tName'), 62, 440);
+  fitText($('tTab'), 48, 460);
+  fitText($('tBar'), 88, 1800);
+}
+
+// イベントリスナー設定
+$('iL1').oninput = fitAll;
+$('iL2').oninput = fitAll;
+$('iPost').oninput = e => { $('tPost').textContent = e.target.value; fitAll(); };
+$('iName').oninput = e => { $('tName').textContent = e.target.value; fitAll(); };
+$('iTab').oninput = e => { $('tTab').textContent = e.target.value; fitAll(); };
+$('iBar').oninput = e => { $('tBar').textContent = e.target.value; fitAll(); };
+
+$('iCol').oninput = e => {
+  BLUE = e.target.value;
+  $('stage').style.setProperty('--blue', BLUE);
+  play();
+};
+$('iBg').onchange = mode;
+$('bPlay').onclick = play;
+$('bStop').onclick = stop;
+$('iLoop').onchange = () => {
+  if ($('iLoop').checked && anims.length === 0) play();
+};
+
+/* --- メニューバー操作ロジック --- */
+function closeAllMenus() {
+  document.querySelectorAll('.menu-item-wrap').forEach(w => w.classList.remove('open'));
+}
+
+document.querySelectorAll('.menu-item').forEach(btn => {
+  btn.onclick = e => {
+    e.stopPropagation();
+    const wrap = btn.parentElement;
+    const wasOpen = wrap.classList.contains('open');
+    closeAllMenus();
+    if (!wasOpen) wrap.classList.add('open');
+  };
+});
+document.addEventListener('click', closeAllMenus);
+
+// メニューアクションの実装
+$('actReset').onclick = () => {
+  $('iL1').value = '速報';
+  $('iL2').value = 'ニュース';
+  $('iPost').value = '解説委員';
+  $('iName').value = '報道 太郎';
+  $('iTab').value = 'ニュース速報';
+  $('iBar').value = '全国各地で厳しい寒さ 都心でも初雪を観測';
+  $('iCol').value = '#0623f2';
+  BLUE = '#0623f2';
+  $('stage').style.setProperty('--blue', BLUE);
+  $('tPost').textContent = '解説委員';
+  $('tName').textContent = '報道 太郎';
+  $('tTab').textContent = 'ニュース速報';
+  $('tBar').textContent = '全国各地で厳しい寒さ 都心でも初雪を観測';
+  fitAll();
+  play();
+};
+$('actSave').onclick = () => $('bRec').click();
+$('actSaveIcon').onclick = () => $('bIcon').click();
+$('actObsCopy').onclick = () => {
+  const url = location.href.split('#')[0] + '#clean';
+  navigator.clipboard.writeText(url).then(() => {
+    alert('OBSブラウザソース用URLをクリップボードにコピーしました:\n' + url);
+  }).catch(() => {
+    alert('OBSブラウザソース用URL:\n' + url);
+  });
+};
+
+$('actPlay').onclick = play;
+$('actStop').onclick = stop;
+$('actToggleLoop').onclick = () => {
+  $('iLoop').checked = !$('iLoop').checked;
+  if ($('iLoop').checked) play();
+};
+
+$('actBgGreen').onclick = () => { $('iBg').value = 'green'; mode(); };
+$('actBgChecker').onclick = () => { $('iBg').value = 'checker'; mode(); };
+$('actBgWhite').onclick = () => { $('iBg').value = 'white'; mode(); };
+$('actBgBlack').onclick = () => { $('iBg').value = 'black'; mode(); };
+
+$('actFullscreen').onclick = () => {
+  const elem = document.documentElement;
+  if (!document.fullscreenElement) elem.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+};
+
+$('actAbout').onclick = () => {
+  alert('ニュース速報テロップ 再生ｺﾝﾄﾛｰﾙ\nバージョン: 1.3.0 (2016-2026)\n\n放送業務用・配信向けテロップ生成ツール');
+};
+
+// タイトルバーボタン
+$('btnMin').onclick = () => {
+  alert('画面サイズの最小化には未対応です');
+};
+$('btnMax').onclick = () => $('actFullscreen').click();
+$('btnClose').onclick = () => $('actReset').click();
+
+const REC_DUR = 13.8;
+const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+const csOf = e => getComputedStyle(e);
+
+function insetOf(s, w, h) {
+  const m = /inset\(([^)]*)\)/.exec(s);
+  if (!m) return null;
+  const v = m[1].trim().split(/\s+/).map((x, i) => x.endsWith('%') ? parseFloat(x) / 100 * (i % 2 ? w : h) : parseFloat(x));
+  return [v[0] || 0, v[1] || 0, v[2] || 0, v[3] || 0];
+}
+
+function recFrame(ctx, t, bg) {
+  anims.forEach(a => { a.pause(); a.currentTime = t * 1000; });
+  ctx.clearRect(0, 0, 1920, 1080);
+  ctx.globalAlpha = 1;
+  if (bg) {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1920, 1080);
+  }
+  const rad = (s, w, h) => {
+    const v = s.borderTopLeftRadius;
+    return Math.max(0, v.endsWith('%') ? parseFloat(v) / 100 * Math.min(w, h) : parseFloat(v) || 0);
+  };
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); };
+  const label = (str, fs, color, cx, cy) => {
+    ctx.font = `800 ${fs}px ${FONT}`;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    const m = ctx.measureText(str);
+    ctx.fillText(str, cx, cy + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2);
+  };
+  const tx = id => $(id).textContent;
+  const place = (el, ox, oy, fn) => {
+    const s = csOf(el), bw = parseFloat(s.borderTopWidth) || 0;
+    const w = Math.max(parseFloat(s.width) || 0, 2 * bw), h = Math.max(parseFloat(s.height) || 0, 2 * bw);
+    const M = s.transform === 'none' ? new DOMMatrix() : new DOMMatrix(s.transform);
+    ctx.save();
+    ctx.globalAlpha *= parseFloat(s.opacity);
+    ctx.translate(ox + w / 2, oy + h / 2);
+    ctx.transform(M.a, M.b, M.c, M.d, M.e, M.f);
+    ctx.translate(-w / 2, -h / 2);
+    const ins = insetOf(s.clipPath, w, h);
+    if (ins) {
+      ctx.beginPath();
+      ctx.rect(ins[3], ins[0], w - ins[3] - ins[1], h - ins[0] - ins[2]);
+      ctx.clip();
+    }
+    fn(s, w, h, bw);
+    ctx.restore();
+  };
+
+  // 大ロゴ描画
+  place($('big'), 960, 540, () => {
+    place($('orb'), 0, 0, (s, w, h, bw) => {
+      const r = rad(s, w, h);
+      ctx.fillStyle = s.backgroundColor;
+      rr(0, 0, w, h, r);
+      ctx.fill();
+      if (bw > 0) {
+        ctx.fillStyle = BLUE;
+        rr(0, 0, w, h, r);
+        if (w > 2 * bw && h > 2 * bw) {
+          ctx.roundRect(bw, bw, w - 2 * bw, h - 2 * bw, Math.max(0, Math.min(r - bw, (w - 2 * bw) / 2, (h - 2 * bw) / 2)));
+        }
+        ctx.fill('evenodd');
+      }
+    });
+    place($('stripes'), 0, 0, (s, w, h) => {
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(0,0,80,.35)';
+      const off = parseFloat(s.backgroundPositionY) || 0;
+      for (let y = ((off % 26) + 26) % 26 - 26; y < h; y += 26) {
+        ctx.fillRect(0, y + 16, w, 10);
+      }
+    });
+    place($('slash'), 0, 0, (s, w, h) => {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+    });
+    for (const id of ['bnn', 'news']) {
+      place($(id), 0, 0, (s, w, h) => label(tx(id), parseFloat(s.fontSize), s.color, w / 2, h / 2));
+    }
+  });
+
+  // 小ロゴ描画
+  place($('small'), 38, 26, (s, w, h) => {
+    ctx.fillStyle = BLUE;
+    rr(0, 0, w, h, rad(s, w, h));
+    ctx.fill();
+    for (const id of ['sBnn', 'sNews']) {
+      place($(id), w / 2, h / 2, (s2, w2, h2) => label(tx(id), parseFloat(s2.fontSize), '#fff', w2 / 2, h2 / 2));
+    }
+  });
+
+  // 氏名テロップ描画 (肩書 + 氏名)
+  place($('name'), 962, 943, (s, w, h) => {
+    ctx.fillStyle = BLUE;
+    rr(0, 0, w, h, rad(s, w, h));
+    ctx.fill();
+    ctx.clip();
+    const op = parseFloat(csOf($('tName')).opacity) || 0;
+    ctx.globalAlpha *= op;
+    const postFs = parseFloat(csOf($('tPost')).fontSize) || 26;
+    const nameFs = parseFloat(csOf($('tName')).fontSize) || 62;
+    if ($('tPost').textContent.trim()) {
+      label(tx('tPost'), postFs, '#d0d8ff', w / 2, h / 2 - 24);
+      label(tx('tName'), nameFs, '#ffffff', w / 2, h / 2 + 24);
+    } else {
+      label(tx('tName'), nameFs, '#ffffff', w / 2, h / 2);
+    }
+  });
+
+  // 分類タブ描画
+  place($('tab'), 0, 835, (s, w, h) => {
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, w, h, [0, 10, 0, 0]);
+    ctx.fill();
+    const tabFs = parseFloat(csOf($('tTab')).fontSize) || 48;
+    label(tx('tTab'), tabFs, BLUE, w / 2, h / 2);
+  });
+
+  // 見出し大帯描画
+  place($('bar'), 0, 910, (s, w, h) => {
+    ctx.fillStyle = BLUE;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha *= parseFloat(csOf($('tBar')).opacity) || 0;
+    const barFs = parseFloat(csOf($('tBar')).fontSize) || 88;
+    label(tx('tBar'), barFs, '#ffffff', w / 2, h / 2);
+  });
+}
+
+async function saveFile(blob, name) {
+  const dl = (window.claude && claude.use) ? await claude.use('downloads').catch(() => null) : null;
+  if (dl) {
+    await dl.save({ filename: name, data: blob });
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+}
+
+// アイコン画像 (PNG) 出力機能
+async function exportIcon() {
+  const st = $('recSt');
+  st.textContent = '状態: アイコン画像生成中…';
+  try {
+    const size = 512;
+    const cv = document.createElement('canvas');
+    cv.width = size;
+    cv.height = size;
+    const ctx = cv.getContext('2d');
+
+    // 背景色描画
+    ctx.fillStyle = BLUE;
+    ctx.fillRect(0, 0, size, size);
+
+    // フォント読み込み
+    await document.fonts.load('800 80px "Noto Sans JP"', $('iL1').value + $('iL2').value);
+
+    // 文字配置
+    const topText = $('iL1').value;
+    const btmText = $('iL2').value;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // 上段テキスト
+    let topFs = 190;
+    ctx.font = `800 ${topFs}px ${FONT}`;
+    let m1 = ctx.measureText(topText);
+    if (m1.width > size * 0.85) {
+      topFs = Math.floor(topFs * (size * 0.85 / m1.width));
+      ctx.font = `800 ${topFs}px ${FONT}`;
+    }
+    ctx.fillText(topText, size / 2, size * 0.38);
+
+    // 下段テキスト
+    let btmFs = 130;
+    ctx.font = `800 ${btmFs}px ${FONT}`;
+    let m2 = ctx.measureText(btmText);
+    if (m2.width > size * 0.85) {
+      btmFs = Math.floor(btmFs * (size * 0.85 / m2.width));
+      ctx.font = `800 ${btmFs}px ${FONT}`;
+    }
+    ctx.fillText(btmText, size / 2, size * 0.72);
+
+    cv.toBlob(async blob => {
+      await saveFile(blob, 'icon_logo.png');
+      st.textContent = '状態: アイコン画像出力完了 (icon_logo.png)';
+    }, 'image/png');
+  } catch (e) {
+    st.textContent = '状態: アイコン画像出力失敗';
+  }
+}
+$('bIcon').onclick = exportIcon;
+
+let recording = false;
+async function record() {
+  if (recording) return;
+  const fmt = $('iFmt').value, st = $('recSt');
+  let sel = $('iRecBg').value;
+  if (fmt === 'mp4' && sel === 'none') sel = '#13ff07';
+  const bg = sel === 'none' ? null : sel;
+  const types = fmt === 'mp4'
+    ? ['video/mp4;codecs=avc1', 'video/mp4']
+    : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  const mime = window.MediaRecorder && types.find(t => MediaRecorder.isTypeSupported(t));
+  if (!mime) {
+    st.textContent = '状態: エラー (' + fmt.toUpperCase() + ' 録画未対応環境)';
+    return;
+  }
+  recording = true;
+  $('bRec').disabled = true;
+  clearTimeout(timer);
+  try {
+    fitAll();
+    await document.fonts.load('800 80px "Noto Sans JP"', $('iL1').value + $('iL2').value + $('iPost').value + $('iName').value + $('iTab').value + $('iBar').value);
+    const cv = document.createElement('canvas');
+    cv.width = 1920;
+    cv.height = 1080;
+    const ctx = cv.getContext('2d'), chunks = [];
+    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: mime, videoBitsPerSecond: 16e6 });
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    recFrame(ctx, 0, bg);
+    rec.start();
+    const t0 = performance.now();
+    await new Promise(res => {
+      const loop = () => {
+        const t = Math.min((performance.now() - t0) / 1000, REC_DUR);
+        recFrame(ctx, t, bg);
+        st.textContent = `状態: 記録中 [${t.toFixed(1)} / ${REC_DUR}秒]`;
+        if (t < REC_DUR) requestAnimationFrame(loop);
+        else res();
+      };
+      loop();
+    });
+    rec.stop();
+    await done;
+    await saveFile(new Blob(chunks, { type: mime }), 'telop_export.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm'));
+    st.textContent = '状態: 出力完了 (保存済)';
+  } catch (e) {
+    st.textContent = '状態: 出力中断' + (e && e.code === 'declined' ? ' (取消)' : '');
+  }
+  recording = false;
+  $('bRec').disabled = false;
+  play();
+}
+
+$('bRec').onclick = record;
+addEventListener('hashchange', () => { mode(); play(); });
+new ResizeObserver(fit).observe($('view'));
+mode();
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+  fitAll();
+  play();
+});
 </script>
 </body>
 </html>
