@@ -821,7 +821,7 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
     <!-- 主出力モニター -->
     <div class="monitor-frame">
       <div class="monitor-header">
-        <span>主出力モニタ (1920×1080 縮小表示)</span>
+        <span>映像プレビュー (1920×1080 縮小表示)</span>
         <span>比率 16:9</span>
       </div>
       <div class="view" id="view" data-bg="green">
@@ -861,13 +861,13 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
           </div>
           <!-- 右上タイトル -->
           <div class="ttl" id="ttl">
-            <div class="ttl-main" id="ttlMain"><span id="tTtl">神保町熱愛疑惑</span></div>
-            <div class="ttl-sub" id="ttlSub"><span id="tSub">散歩ルート沿い</span></div>
+            <div class="ttl-main" id="ttlMain"><span id="tTtl">熱愛疑惑</span></div>
+            <div class="ttl-sub" id="ttlSub"><span id="tSub">神保町にて</span></div>
           </div>
           <!-- 氏名テロップ (肩書 + 氏名) -->
           <div class="name" id="name">
-            <div class="name-post" id="tPost">第一発見者</div>
-            <div class="name-main" id="tName">先生（東京帝国大）</div>
+            <div class="name-post" id="tPost">ニュースキャスター</div>
+            <div class="name-main" id="tName">報道 の人</div>
           </div>
           <!-- 分類タグ -->
           <div class="tab" id="tab"><span id="tTab">緊急速報</span></div>
@@ -1648,6 +1648,7 @@ nhkLogoImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABQAAAADNCAYAAADn
 const off = () => $('iOpen').checked ? 0 : 5.7;
 const T = s => String(s).replace(',', '.').split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
 const F = t => Math.floor(t / 60) + ':' + (t % 60).toFixed(1).padStart(4, '0');
+const TIMED = /^\s*([\d:.,]+)\s*(?:-->|~|\s)\s*([\d:.,]+)\s+(.+)$/;
 
 function drawVideoLayer(ctx, t) {
   ctx.fillStyle = '#000';
