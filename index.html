@@ -586,11 +586,11 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
       <div class="panel-grid">
         <div class="field-row">
           <label for="iStation">放送局名:</label>
-          <input type="text" id="iStation" value="TRAIN TV">
+          <input type="text" id="iStation" value="9班ニュース">
         </div>
         <div class="field-row">
           <label for="iWxProg">コーナー名:</label>
-          <input type="text" id="iWxProg" value="WEATHER+">
+          <input type="text" id="iWxProg" value="気象情報">
         </div>
         <div class="field-row">
           <label for="iWxDate">基準日:</label>
@@ -610,8 +610,8 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
           <label for="iBgmArr">アレンジ:</label>
           <select id="iBgmArr">
             <option value="orig">原曲のまま</option>
-            <option value="soft">ふんわり (高音をやわらげ+エコー)</option>
-            <option value="slow">ゆったり (テンポ90%+ふんわり)</option>
+            <option value="soft">ふんわり (高音域カット)</option>
+            <option value="slow">ゆったり (ピッチ・bpm下げ)</option>
           </select>
         </div>
         <div class="field-row">
@@ -649,11 +649,11 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
 0:07.5 0:10.4 天気の移り変わりです。/午後は広く晴れ間が出ますが、
 0:10.8 0:13.8 夕方から雲が広がり、/夜は雨の範囲が広がっていきます。
 0:14.5 0:17.4 このあと昼過ぎまで、/各地で穏やかな晴れが続くでしょう。
-0:17.8 0:20.8 夕方からは雲が増えて、/夜は雨の降り出しに注意が必要です。
+0:17.8 0:20.8 夕方からは雲が増え、/夜は雨の降り出しに注意が必要です。
 0:21.5 0:24.5 最高気温は、東京都心で17度、/内陸の甲府で15度の予想です。
 0:25.0 0:27.8 朝晩は冷え込みますので、/暖かくしてお出かけください。
 0:28.5 0:31.5 あすは雨ですが、日曜日からは/晴れる日が多くなりそうです。
-0:31.8 0:34.8 ただ、来週は水曜日から木曜日にかけて/再び雨の日がありそうです。
+0:31.8 0:34.8 来週は水曜日から木曜日にかけて/再び雨の日がありそうです。
 0:35.5 0:38.5 続いては、天気にまつわる/トピックスをご紹介します。</textarea>
         </div>
       </div>
@@ -679,7 +679,7 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
           <input type="range" id="iJgVol" min="0" max="100" value="85" style="flex:1;">
         </div>
         <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="iJgChime" checked>NHK速報チャイム (nhk速報テロップ.m4a) を鳴らす (速報テロップ1.0秒前)</label>
-        <div style="grid-column:1/-1;color:#444;">※範囲は aa(1).m4a 全体(155秒)の中の秒数です。「速報から◯秒後」は割込開始(速報テロップ表示時刻)が基準です(初期値10.25秒で特番スタジオ切替時)。</div>
+        <div style="grid-column:1/-1;color:#444;">※範囲は おはよう日本bgm集全体(155秒)の中の秒数。「速報から◯秒後」は割込開始(速報テロップ表示時刻)が基準です(初期値10.25秒で特番スタジオ切替時)。</div>
       </div>
     </fieldset>
 
@@ -694,7 +694,7 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
         </div>
         <div class="field-row">
           <label>2回目 (割込5〜10秒):</label>
-          <input type="text" id="iNhk2_1" value="『先生』が散歩中に目撃か" placeholder="1行目" style="font-weight:bold;color:#000;flex:none;width:180px;">
+          <input type="text" id="iNhk2_1" value="『先生』が散歩中に目撃" placeholder="1行目" style="font-weight:bold;color:#000;flex:none;width:180px;">
           <input type="text" id="iNhk2_2" value="後ほど詳報" placeholder="2行目" style="font-weight:bold;color:#000;">
         </div>
       </div>
@@ -706,19 +706,19 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
       <div class="panel-grid">
         <div class="field-row">
           <label for="iL1">見出上段:</label>
-          <input type="text" id="iL1" value="速報">
+          <input type="text" id="iL1" value="BREAKING">
         </div>
         <div class="field-row">
           <label for="iL2">見出下段:</label>
-          <input type="text" id="iL2" value="ニュース">
+          <input type="text" id="iL2" value="NEWS">
         </div>
         <div class="field-row">
           <label for="iPost">肩書所属:</label>
-          <input type="text" id="iPost" value="第一発見者">
+          <input type="text" id="iPost" value="ニュースキャスター">
         </div>
         <div class="field-row">
           <label for="iName">氏名表記:</label>
-          <input type="text" id="iName" value="先生（東京帝国大）">
+          <input type="text" id="iName" value="報道 の人">
         </div>
         <div class="field-row">
           <label for="iTab">分類タグ:</label>
@@ -730,11 +730,11 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
         </div>
         <div class="field-row">
           <label for="iTtl">右上題名:</label>
-          <input type="text" id="iTtl" value="神保町熱愛疑惑">
+          <input type="text" id="iTtl" value="熱愛疑惑">
         </div>
         <div class="field-row">
           <label for="iSub">右上補足:</label>
-          <input type="text" id="iSub" value="散歩ルート沿い">
+          <input type="text" id="iSub" value="神保町付近にて">
         </div>
         <div class="field-row">
           <label for="iTitleDur">タイトル表示時間(秒):</label>
@@ -742,7 +742,7 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
         </div>
         <div class="field-row">
           <label for="iLogoWait">左上ロゴ待機時間(秒):</label>
-          <input type="text" id="iLogoWait" value="1.55" style="flex:none;width:55px;">
+          <input type="text" id="iLogoWait" value="1.3" style="flex:none;width:55px;">
         </div>
       </div>
     </fieldset>
@@ -2822,6 +2822,27 @@ async function record() {
       if ($('iJgChime').checked) {
         playTimers.push(setTimeout(() => playChimeSound(), Math.max(0, getPre() - 1.0) * 1000));
       }
+      // 録画モード: nhkTelop (下部速報帯DOM) のタイマーを設定
+      //   recFrame はCanvasに描画するが、nhkTelopはDOM要素なので別途制御が必要
+      const _PRE = getPre();
+      const logoSrc = nhkLogoImg.src || $('nhkLine1').querySelector('img')?.src || '';
+      // 速報テロップ (1回目) 表示
+      playTimers.push(setTimeout(() => {
+        $('nhkTelop').style.display = 'flex';
+        $('nhkTelop').classList.add('show');
+        $('nhkLine1').innerHTML = '<img class="nhk-telop-logo-img" src="' + logoSrc + '" alt="NHKニュース速報">';
+        $('nhkLine2').textContent = $('iNhk1_2').value;
+      }, _PRE * 1000));
+      // 速報テロップ (2回目) 切り替え
+      playTimers.push(setTimeout(() => {
+        $('nhkLine1').textContent = $('iNhk2_1').value;
+        $('nhkLine2').textContent = $('iNhk2_2').value;
+      }, (_PRE + 5) * 1000));
+      // 速報テロップ非表示 (10秒後)
+      playTimers.push(setTimeout(() => {
+        $('nhkTelop').classList.remove('show');
+        $('nhkTelop').style.display = 'none';
+      }, (_PRE + 10) * 1000));
     }
     recFrame(ctx, 0, bg, vidOn ? 0 : null);
     rec.start();
