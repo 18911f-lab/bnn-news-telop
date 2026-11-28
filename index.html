@@ -718,6 +718,12 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
           <label for="iName">氏名表記:</label>
           <input type="text" id="iName" value="報道 の人">
         </div>
+        <div class="field-row" style="grid-column: 1 / -1;">
+          <label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+            <input type="checkbox" id="iNoName">
+            <span>肩書・氏名を出さず、タイトル表示を前倒しする (約3秒早める)</span>
+          </label>
+        </div>
         <div class="field-row">
           <label for="iTab">分類タグ:</label>
           <input type="text" id="iTab" value="緊急速報">
@@ -983,9 +989,13 @@ function build() {
     [smallStart + 0.6, { opacity: 1, transform: 'scale(1) rotate(0deg)', borderRadius: '0%' }]
   ]);
 
+  // 肩書・氏名スキップ判定 & タイトル開始時刻
+  const noName = $('iNoName') && $('iNoName').checked;
+  const barStart = noName ? 7.0 : 10.0;
+
   // タイトル表示時間 (画面下部の緊急速報・大見出しを表示し続ける時間)
   const TITLE_DUR = Math.max(0.5, parseFloat($('iTitleDur') && $('iTitleDur').value) || 4.0);
-  const wipeStart = 10.75 + TITLE_DUR;
+  const wipeStart = barStart + 0.75 + TITLE_DUR;
   const wipeEnd = wipeStart + 0.45;
 
   // 右上テロップ演出 (下部タイトルの右ワイプ完了後に出現)
@@ -995,36 +1005,46 @@ function build() {
 
   // 氏名テロップ演出
   const n = (w, h, r) => ({ width: w + 'px', height: h + 'px', borderRadius: r + 'px' });
-  tl($('name'), [
-    [0, n(0, 0, 0)],
-    [7, n(0, 0, 0)],
-    [7.05, n(6, 6, 3)],
-    [7.25, n(40, 40, 20)],
-    [7.5, n(126, 53, 26)],
-    [7.75, n(330, 100, 0)],
-    [8, n(492, 134, 0)]
-  ]);
-  tl($('tName'), [[0, { opacity: 0 }], [7.6, { opacity: 0 }], [8, { opacity: 1 }]]);
-  tl($('tPost'), [[0, { opacity: 0 }], [7.6, { opacity: 0 }], [8, { opacity: 1 }]]);
-  tl($('name'), [[0, { opacity: 1 }], [9.75, { opacity: 1 }], [10, { opacity: 0 }]]);
+  if (noName) {
+    tl($('name'), [[0, n(0, 0, 0)], [30, n(0, 0, 0)]]);
+    tl($('tName'), [[0, { opacity: 0 }], [30, { opacity: 0 }]]);
+    tl($('tPost'), [[0, { opacity: 0 }], [30, { opacity: 0 }]]);
+  } else {
+    tl($('name'), [
+      [0, n(0, 0, 0)],
+      [7, n(0, 0, 0)],
+      [7.05, n(6, 6, 3)],
+      [7.25, n(40, 40, 20)],
+      [7.5, n(126, 53, 26)],
+      [7.75, n(330, 100, 0)],
+      [8, n(492, 134, 0)]
+    ]);
+    tl($('tName'), [[0, { opacity: 0 }], [7.6, { opacity: 0 }], [8, { opacity: 1 }]]);
+    tl($('tPost'), [[0, { opacity: 0 }], [7.6, { opacity: 0 }], [8, { opacity: 1 }]]);
+    tl($('name'), [[0, { opacity: 1 }], [9.75, { opacity: 1 }], [10, { opacity: 0 }]]);
+  }
 
-  // 見出し帯・分類タグ演出 (TITLE_DUR秒後に右へワイプアウト)
+  // 見出し帯・分類タグ演出 (barStartから開始、TITLE_DUR秒後に右へワイプアウト)
   const c = r => ({ clipPath: `inset(0 ${r}% 0 0)` });
   tl($('bar'), [
     [0, c(100)],
-    [10, c(100)],
-    [10.03, c(99.8)],
-    [10.25, c(80.2)],
-    [10.5, c(54.4)],
-    [10.75, c(0)],
+    [barStart, c(100)],
+    [barStart + 0.03, c(99.8)],
+    [barStart + 0.25, c(80.2)],
+    [barStart + 0.5, c(54.4)],
+    [barStart + 0.75, c(0)],
     [wipeStart, { clipPath: 'inset(0% 0% 0% 0%)' }],
     [wipeEnd, { clipPath: 'inset(0% 0% 0% 100%)' }]
   ]);
-  tl($('tBar'), [[0, { opacity: 0 }], [10.6, { opacity: 0 }], [10.9, { opacity: 1 }]]);
+  tl($('tBar'), [
+    [0, { opacity: 0 }],
+    [barStart + 0.6, { opacity: 0 }],
+    [barStart + 0.9, { opacity: 1 }]
+  ]);
   tl($('tab'), [
     [0, { clipPath: 'inset(100% 0 0 0)' }],
-    [10.5, { clipPath: 'inset(100% 0 0 0)' }],
-    [10.75, { clipPath: 'inset(0 0 0 0)' }],
+    [barStart + 0.5, { clipPath: 'inset(100% 0 0 0)' }],
+    [barStart + 0.75, { clipPath: 'inset(0 0 0 0)' }],
     [wipeStart, { clipPath: 'inset(0% 0% 0% 0%)' }],
     [wipeEnd, { clipPath: 'inset(0% 0% 0% 100%)' }]
   ]);
@@ -1263,6 +1283,7 @@ $('actReset').onclick = () => {
   $('iL2').value = 'ニュース';
   $('iPost').value = '解説委員';
   $('iName').value = '報道 太郎';
+  if ($('iNoName')) $('iNoName').checked = false;
   $('iTab').value = 'ニュース速報';
   $('iBar').value = '全国各地で厳しい寒さ 都心でも初雪を観測';
   $('iCol').value = '#0623f2';
@@ -2588,6 +2609,7 @@ $('iStation').oninput = () => { $('nhkWatermark').textContent = $('iStation').va
 $('iPre').onchange = $('iBgm').onchange = $('iBgmArr').onchange = $('iBgmSt').onchange = () => play();
 if ($('iTitleDur')) $('iTitleDur').onchange = () => play();
 if ($('iLogoWait')) $('iLogoWait').onchange = () => play();
+if ($('iNoName')) $('iNoName').onchange = () => play();
 $('iBgmFile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try { initAudio(); bgmUser = await ac.decodeAudioData(await f.arrayBuffer()); $('iBgmSt').value = 0; play(); }
