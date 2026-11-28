@@ -437,8 +437,6 @@ textarea { font-family: inherit; font-size: 12px; padding: 2px 4px; border-top: 
 .vid { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; background:#000; display:none; }
 .shade { position:absolute; inset:0; display:none; background:linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 60%, rgba(0,0,0,.6) 100%); }
 body.hasvid .vid, body.hasvid .shade { display:block; }
-.sub { position:absolute; left:0; width:1920px; bottom:260px; display:flex; flex-direction:column; align-items:center; line-height:1.25; text-align:center; white-space:nowrap; }
-.sub div { -webkit-text-stroke:12px #000; paint-order:stroke fill; }
 /* 右上タイトル */
 .ttl { position:absolute; top:26px; right:38px; display:flex; flex-direction:column; box-shadow:0 4px 15px rgba(0,0,0,.4); }
 .ttl-main, .ttl-sub { display:flex; justify-content:center; align-items:center; }
@@ -706,7 +704,7 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
       <div class="panel-grid">
         <div class="field-row">
           <label for="iL1">見出上段:</label>
-          <input type="text" id="iL1" value="BREAKING">
+          <input type="text" id="iL1" value="NΠK">
         </div>
         <div class="field-row">
           <label for="iL2">見出下段:</label>
@@ -770,16 +768,13 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
           <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
             <input type="checkbox" id="iLoop">連続再生 (ループ)
           </label>
-          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;margin-left:14px;">
-            <input type="checkbox" id="iVoice" checked>アナウンサー朗読 (音声合成)
-          </label>
         </div>
       </div>
     </fieldset>
 
-    <!-- 動画・字幕パネル -->
+    <!-- 背景動画パネル -->
     <fieldset>
-      <legend>動画・字幕 (ニュース映像化)</legend>
+      <legend>背景動画 (ニュース映像化)</legend>
       <div class="panel-grid">
         <div class="field-row" style="grid-column:1/-1;">
           <label>撮影動画:</label>
@@ -788,29 +783,10 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
         </div>
         <div class="field-row"><label for="iFit">映像配置:</label>
           <select id="iFit"><option value="cover">全面 (トリミング)</option><option value="contain">全体表示 (黒帯)</option></select></div>
-        <div class="field-row"><label for="iSubSz">字幕サイズ:</label>
-          <select id="iSubSz"><option value="48">小</option><option value="56" selected>中</option><option value="68">大</option></select></div>
-        <div class="field-row"><label for="iSubCol">字幕色:</label>
-          <select id="iSubCol"><option value="#ffffff">白</option><option value="#ffe600">黄</option></select></div>
         <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="iOpen" checked>ロゴ演出から開始</label>
         <div style="grid-column:1/-1;display:flex;gap:8px;align-items:center;">
           <input type="range" id="iSeek" min="0" max="1" step="0.05" value="0" style="flex:1;">
           <span id="tm" style="min-width:110px;text-align:right;">0:00.0 / 0:00.0</span>
-        </div>
-        <div class="field-row" style="grid-column:1/-1;align-items:flex-start;">
-          <label for="iSubs">字幕:</label>
-          <textarea id="iSubs" rows="5" style="flex:1;min-width:0;" spellcheck="false" placeholder="開始 終了 字幕文 (例: 0:01.0 0:04.0 現場から中継です)">0:17.5 0:21.0 ただいま速報が入りました。
-0:21.5 0:26.5 下宿先の娘、静と東京帝国学園の学生、Kが/お忍びデートをしているところが目撃されました。
-0:27.0 0:32.0 現場は下宿先と神保町の間、先生の散歩ルート沿いとされ、/専門家は神保町デートの帰り道に目撃されたと指摘しています。
-0:32.5 0:36.5 静は目撃された際、赤い顔をしていたとのことです。
-0:37.0 0:41.5 先生による事件直後の尋問では二人は事実を否定。/また続報が入り次第、お伝えいたします。</textarea>
-        </div>
-        <div class="action-bar" style="grid-column:1/-1;">
-          <input type="text" id="iSubNew" placeholder="字幕文 (/ で改行)" style="min-width:160px;">
-          <button id="bSubAdd">現在位置に追加</button>
-          <button id="bSubSplit">均等割付</button>
-          <label>SRT読込: <input type="file" id="iSrt" accept=".srt"></label>
-          <button id="bSubClr">全消去</button>
         </div>
       </div>
     </fieldset>
@@ -870,7 +846,6 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
           <!-- 通常番組レイヤー: 無音声の天気予報 (canvas描画・下部字幕つき) -->
           <canvas class="normal-program" id="normalProgram" width="1920" height="1080"></canvas>
 
-          <div class="sub" id="sub"></div>
           <!-- 大ロゴ演出要素 -->
           <div class="big" id="big">
             <div class="orb" id="orb"></div>
@@ -1061,13 +1036,12 @@ function clearAllPlayTimers() {
   playTimers.forEach(t => clearTimeout(t));
   playTimers = [];
   if (typeof timer !== 'undefined') clearTimeout(timer);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
 function resetStudioDom(show) {
   const disp = show ? '' : 'none';
   const op = show ? '1' : '0';
-  ['big', 'small', 'ttl', 'bar', 'name', 'tab', 'sub'].forEach(id => {
+  ['big', 'small', 'ttl', 'bar', 'name', 'tab'].forEach(id => {
     const el = $(id);
     if (el) {
       el.style.display = disp;
@@ -1091,19 +1065,6 @@ async function playChimeSound() {
   } catch (e) {
     console.warn('Chime sound play error:', e);
   }
-}
-
-function speakSubtitle(text) {
-  if (!$('iVoice') || !$('iVoice').checked) return;
-  if (!('speechSynthesis' in window)) return;
-  try {
-    const clean = text.replace(/\//g, '、').replace(/\s+/g, ' ');
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'ja-JP';
-    u.rate = 1.05;
-    u.pitch = 1.0;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
 }
 
 const getPre = () => Math.min(120, Math.max(3, parseFloat($('iPre').value) || 24));
@@ -1182,26 +1143,6 @@ function scheduleDomTimeline(isRecording = false) {
     fitAll();
     build();
     if (!isRecording) $('recSt').textContent = '状態: 報道特別番組 放送中';
-
-    const subs = parseSubs();
-    subs.forEach(s => {
-      const dStart = (s.start - 12.25) * 1000;
-      const dEnd = (s.end - 12.25) * 1000;
-      if (dStart > 0) {
-        playTimers.push(setTimeout(() => {
-          $('sub').innerHTML = s.text.replace(/\//g, '<br>');
-          $('sub').style.display = 'block';
-          if (!isRecording) speakSubtitle(s.text);
-        }, dStart));
-      }
-      if (dEnd > 0) {
-        playTimers.push(setTimeout(() => {
-          if ($('sub').textContent === s.text.replace(/\//g, '')) {
-            $('sub').innerHTML = '';
-          }
-        }, dEnd));
-      }
-    });
   }, (PRE + 10.25) * 1000));
 
   if (!isRecording) {
@@ -1229,15 +1170,10 @@ function stop() {
   $('flashOverlay').style.display = 'none';
   $('nhkTelop').classList.remove('show');
   $('nhkTelop').style.display = 'none';
-  $('sub').innerHTML = '';
   $('normalProgram').style.display = vidOn ? 'none' : 'block';
   $('nhkWatermark').style.display = 'block';
   resetStudioDom(false);
   $('recSt').textContent = '状態: 停止中';
-}
-
-function parseSubs() {
-  return $('iSubs').value.split('\n').map(l => TIMED.exec(l)).filter(Boolean).map(m => ({ start: T(m[1]), end: T(m[2]), text: m[3].trim() }));
 }
 
 function fit() {
@@ -1482,18 +1418,6 @@ function recFrame(ctx, t, bg, vt) {
     ctx.fillRect(0, 0, 1920, 1080);
   }
   if (vt != null) drawVideoLayer(ctx, vt);
-  else {
-    const stxt = subAt(t);
-    if (stxt) {
-      const { L, fs } = subLay(stxt), lh = fs * 1.25;
-      ctx.save();
-      ctx.font = `800 ${fs}px ${FONT}`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-      ctx.lineWidth = 12; ctx.strokeStyle = '#000'; ctx.fillStyle = subCol();
-      L.forEach((l, i) => { const y = 820 - (L.length - i - .5) * lh; ctx.strokeText(l, 960, y); ctx.fillText(l, 960, y); });
-      ctx.restore();
-    }
-  }
 
   const rad = (s, w, h) => {
     const v = s.borderTopLeftRadius;
@@ -1713,8 +1637,8 @@ $('bIcon').onclick = exportIcon;
 
 let recording = false;
 
-/* ===== 動画ニュース化・字幕 ===== */
-let vidOn = false, ac, gainN, adest, subs = [], lastSub = null, sk = 0, live = false, lsrc = null, recStop = false, flash = null, sndBuf = null;
+/* ===== 背景動画ニュース化 ===== */
+let vidOn = false, ac, gainN, adest, sk = 0, live = false, lsrc = null, recStop = false, flash = null, sndBuf = null;
 const fired = new Set();
 const vid = $('vid'), mc = document.createElement('canvas').getContext('2d');
 
@@ -1724,39 +1648,7 @@ nhkLogoImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABQAAAADNCAYAAADn
 const off = () => $('iOpen').checked ? 0 : 5.7;
 const T = s => String(s).replace(',', '.').split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
 const F = t => Math.floor(t / 60) + ':' + (t % 60).toFixed(1).padStart(4, '0');
-const TIMED = /^\s*([\d:.,]+)\s*(?:-->|~|\s)\s*([\d:.,]+)\s+(.+)$/;
-const subAt = t => { const c = subs.find(x => t >= x.s && t < x.e); return c ? c.t : ''; };
-const subCol = () => $('iSubCol').value;
-function readSubs() {
-  subs = $('iSubs').value.split('\n').map(l => TIMED.exec(l)).filter(Boolean).map(m => ({ s: T(m[1]), e: T(m[2]), t: m[3].trim() }));
-  lastSub = null;
-}
-function writeSubs() {
-  subs.sort((a, b) => a.s - b.s);
-  $('iSubs').value = subs.map(x => F(x.s) + ' ' + F(x.e) + ' ' + x.t).join('\n');
-  lastSub = null;
-}
-function subLay(txt) {
-  const L = txt.split(/\s*\/\s*/).filter(Boolean);
-  let fs = +$('iSubSz').value;
-  mc.font = `800 ${fs}px ${FONT}`;
-  const w = Math.max(0, ...L.map(l => mc.measureText(l).width));
-  if (w > 1640) fs = Math.floor(fs * 1640 / w);
-  return { L, fs };
-}
-function showSub(t) {
-  const txt = subAt(t);
-  if (txt === lastSub) return;
-  lastSub = txt;
-  const { L, fs } = subLay(txt), box = $('sub');
-  box.innerHTML = '';
-  L.forEach(l => {
-    const d = document.createElement('div');
-    d.textContent = l;
-    d.style.cssText = `font-size:${fs}px;color:${subCol()}`;
-    box.appendChild(d);
-  });
-}
+
 function drawVideoLayer(ctx, t) {
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, 1920, 1080);
@@ -1770,17 +1662,6 @@ function drawVideoLayer(ctx, t) {
   g.addColorStop(.6, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 1920, 1080);
-  const txt = subAt(t);
-  if (!txt) return;
-  const { L, fs } = subLay(txt), lh = fs * 1.25;
-  ctx.font = `800 ${fs}px ${FONT}`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.lineWidth = 12; ctx.strokeStyle = '#000'; ctx.fillStyle = subCol();
-  L.forEach((l, i) => {
-    const y = 820 - (L.length - i - .5) * lh;
-    ctx.strokeText(l, 960, y);
-    ctx.fillText(l, 960, y);
-  });
 }
 function initAudio() {
   if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -1794,7 +1675,6 @@ function vloop() {
   requestAnimationFrame(vloop);
   if (!vidOn) return;
   const t = vid.currentTime;
-  showSub(t);
   if (!sk) $('iSeek').value = t;
   $('tm').textContent = live ? 'LIVE' : F(t) + ' / ' + F(vid.duration || 0);
 }
@@ -1805,7 +1685,6 @@ vid.onloadedmetadata = () => {
   $('stage').style.background = '#000';
   $('iSeek').max = live ? 1 : vid.duration;
   initAudio();
-  readSubs();
   play();
 };
 function freeLive() {
@@ -1825,7 +1704,6 @@ $('bVidOff').onclick = () => {
   vidOn = false;
   document.body.classList.remove('hasvid');
   $('stage').style.background = '';
-  $('sub').innerHTML = ''; lastSub = null;
   $('iVid').value = '';
   play();
 };
@@ -1834,41 +1712,9 @@ vid.onended = () => {
   if ($('iLoop').checked) play(); else $('recSt').textContent = '状態: 待機中 (再生終了)';
 };
 $('iFit').onchange = () => { vid.style.objectFit = $('iFit').value; };
-$('iSubSz').onchange = $('iSubCol').onchange = () => { lastSub = null; };
-$('iSubs').oninput = readSubs;
 $('iSeek').onpointerdown = () => { sk = 1; };
 $('iSeek').onpointerup = () => { sk = 0; };
 $('iSeek').oninput = e => { vid.currentTime = +e.target.value; };
-$('bSubAdd').onclick = () => {
-  const t = $('iSubNew').value.trim();
-  if (!t) return;
-  readSubs();
-  const s = vid.currentTime || 0;
-  subs.push({ s, e: Math.min(s + 3, vid.duration || s + 3), t });
-  writeSubs();
-  $('iSubNew').value = '';
-};
-$('bSubSplit').onclick = () => {
-  const L = $('iSubs').value.split('\n').map(l => l.replace(/^\s*[\d:.,]+\s*(?:-->|~|\s)\s*[\d:.,]+\s+/, '').trim()).filter(Boolean);
-  const d = vid.duration || 0;
-  if (!L.length || !d) return;
-  subs = L.map((t, i) => ({ s: d * i / L.length, e: d * (i + 1) / L.length - .1, t }));
-  writeSubs();
-};
-$('bSubClr').onclick = () => { $('iSubs').value = ''; readSubs(); };
-$('iSrt').onchange = async e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const tx = (await f.text()).replace(/\r/g, '');
-  subs = tx.split(/\n\n+/).map(b => b.split('\n').filter(Boolean)).map(l => {
-    const i = l.findIndex(x => x.includes('-->'));
-    if (i < 0) return null;
-    const [a, b] = l[i].split('-->');
-    return { s: T(a.trim()), e: T(b.trim().split(' ')[0]), t: l.slice(i + 1).join('/') };
-  }).filter(x => x && x.t);
-  writeSubs();
-};
-readSubs();
 vloop();
 
 /* ===== 天気予報レイヤ (無音声 + 下部字幕 + BGM / 参考画像の6画面構成) ===== */
