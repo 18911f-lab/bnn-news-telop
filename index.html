@@ -2808,41 +2808,8 @@ async function record() {
     }
     if (ac) ac.resume();
     if (!vidOn) {
-      // 録画用: スタジオDOMのサイズ計測とアニメーション構築を先に済ませ、DOMタイマー競合を防ぐ
-      wxT0 = performance.now();
-      wxActive = true;
-      studioReady = true;
-      resetStudioDom(true);
-      fitAll();
-      build();
-      anims.forEach(a => a.pause());
-      loadSnd().catch(() => {});
-      startBgm();
-      scheduleJingles();
-      if ($('iJgChime').checked) {
-        playTimers.push(setTimeout(() => playChimeSound(), Math.max(0, getPre() - 1.0) * 1000));
-      }
-      // 録画モード: nhkTelop (下部速報帯DOM) のタイマーを設定
-      //   recFrame はCanvasに描画するが、nhkTelopはDOM要素なので別途制御が必要
-      const _PRE = getPre();
-      const logoSrc = nhkLogoImg.src || $('nhkLine1').querySelector('img')?.src || '';
-      // 速報テロップ (1回目) 表示
-      playTimers.push(setTimeout(() => {
-        $('nhkTelop').style.display = 'flex';
-        $('nhkTelop').classList.add('show');
-        $('nhkLine1').innerHTML = '<img class="nhk-telop-logo-img" src="' + logoSrc + '" alt="NHKニュース速報">';
-        $('nhkLine2').textContent = $('iNhk1_2').value;
-      }, _PRE * 1000));
-      // 速報テロップ (2回目) 切り替え
-      playTimers.push(setTimeout(() => {
-        $('nhkLine1').textContent = $('iNhk2_1').value;
-        $('nhkLine2').textContent = $('iNhk2_2').value;
-      }, (_PRE + 5) * 1000));
-      // 速報テロップ非表示 (10秒後)
-      playTimers.push(setTimeout(() => {
-        $('nhkTelop').classList.remove('show');
-        $('nhkTelop').style.display = 'none';
-      }, (_PRE + 10) * 1000));
+      studioReady = false;
+      scheduleDomTimeline(true);
     }
     recFrame(ctx, 0, bg, vidOn ? 0 : null);
     rec.start();
@@ -2861,6 +2828,7 @@ async function record() {
     });
     if (vidOn) vid.pause();
     stopBgm(); stopJingles();
+    clearAllPlayTimers();
     rec.stop();
     await done;
     await saveFile(new Blob(chunks, { type: mime }), 'telop_export.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm'));
