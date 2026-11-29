@@ -592,7 +592,7 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
         </div>
         <div class="field-row">
           <label for="iWxDate">基準日:</label>
-          <input type="text" id="iWxDate" value="2026-11-27" placeholder="YYYY-MM-DD">
+          <input type="text" id="iWxDate" value="2026-12-01" placeholder="YYYY-MM-DD">
         </div>
         <div class="field-row">
           <label for="iPre">割込開始(秒):</label>
@@ -624,34 +624,34 @@ body.hasvid .vid, body.hasvid .shade { display:block; }
         </div>
         <div class="field-row" style="grid-column:1/-1;align-items:flex-start;">
           <label for="iWxCity">都市別予報:</label>
-          <textarea id="iWxCity" rows="10" style="flex:1;min-width:0;" spellcheck="false" placeholder="都市,英字,今日の天気,最高,降水%,明日の天気,最高,降水%">東京,Tokyo,晴のち雨,17,60,雨,13,90
-横浜,Yokohama,晴のち雨,17,60,雨,13,90
-さいたま,Saitama,晴のち曇,16,40,雨,12,90
-千葉,Chiba,晴のち雨,16,60,雨,13,80
-高崎,Takasaki,晴,15,10,曇,11,60
-宇都宮,Utsunomiya,晴のち曇,14,30,雨,10,80
-水戸,Mito,曇のち雨,14,50,雨,11,90
-八王子,Hachioji,晴のち曇,16,30,雨,12,90
-甲府,Kofu,晴,15,10,曇,12,50
-銚子,Choshi,曇のち雨,15,60,雨,14,90</textarea>
+          <textarea id="iWxCity" rows="10" style="flex:1;min-width:0;" spellcheck="false" placeholder="都市,英字,今日の天気,最高,降水%,明日の天気,最高,降水%">東京,Tokyo,晴,20,10,晴のち曇,18,40
+横浜,Yokohama,晴,21,0,晴のち曇,19,40
+さいたま,Saitama,晴,19,10,晴のち曇,17,40
+千葉,Chiba,晴,20,10,晴のち曇,19,40
+高崎,Takasaki,晴,22,0,晴のち曇,17,30
+宇都宮,Utsunomiya,晴,18,0,晴のち曇,16,40
+水戸,Mito,晴,20,10,晴のち曇,16,40
+八王子,Hachioji,晴,20,0,晴のち曇,17,40
+甲府,Kofu,晴,19,0,晴時々曇,18,20
+銚子,Choshi,晴,21,10,晴のち雨,18,70</textarea>
         </div>
         <div class="field-row" style="grid-column:1/-1;align-items:flex-start;">
           <label for="iWxTips">TIPS:</label>
-          <textarea id="iWxTips" rows="3" style="flex:1;min-width:0;" spellcheck="false" placeholder="1行目=見出し / 2行目以降=本文 (/で改行)">雨の降り始めはスリップに注意
-降りはじめは、路面にたまった油やほこりが/雨水で浮き上がり、タイヤとの摩擦が小さくなります。/雨が降りだした直後の運転や歩行は、/特に注意しましょう。</textarea>
+          <textarea id="iWxTips" rows="3" style="flex:1;min-width:0;" spellcheck="false" placeholder="1行目=見出し / 2行目以降=本文 (/で改行)">朝晩と日中の寒暖差に注意
+日中は20℃前後まで上がっても、/朝晩は冷え込み、気温差は15℃近くになる所も。/脱ぎ着しやすい服装で、/体調管理に気をつけましょう。</textarea>
         </div>
         <div class="field-row" style="grid-column:1/-1;align-items:flex-start;">
           <label for="iWxCap">天気字幕:</label>
-          <textarea id="iWxCap" rows="8" style="flex:1;min-width:0;" spellcheck="false" placeholder="開始 終了 字幕文 (/ で改行)  ※0〜42秒を繰り返します (1画面=7秒)">0:00.5 0:03.4 きょうの関東は、日中は晴れて過ごしやすいですが、/夜は雨が降りやすくなりそうです。
-0:03.9 0:06.9 あすは朝から雨で、/気温はきょうより下がるでしょう。
-0:07.5 0:10.4 天気の移り変わりです。/午後は広く晴れ間が出ますが、
-0:10.8 0:13.8 夕方から雲が広がり、/夜は雨の範囲が広がっていきます。
-0:14.5 0:17.4 このあと昼過ぎまで、/各地で穏やかな晴れが続くでしょう。
-0:17.8 0:20.8 夕方からは雲が増え、/夜は雨の降り出しに注意が必要です。
-0:21.5 0:24.5 最高気温は、東京都心で17度、/内陸の甲府で15度の予想です。
-0:25.0 0:27.8 朝晩は冷え込みますので、/暖かくしてお出かけください。
-0:28.5 0:31.5 あすは雨ですが、日曜日からは/晴れる日が多くなりそうです。
-0:31.8 0:34.8 来週は水曜日から木曜日にかけて/再び雨の日がありそうです。
+          <textarea id="iWxCap" rows="8" style="flex:1;min-width:0;" spellcheck="false" placeholder="開始 終了 字幕文 (/ で改行)  ※0〜42秒を繰り返します (1画面=7秒)">0:00.5 0:03.4 きょうの関東は、広く晴れて、/季節外れの暖かさとなるでしょう。
+0:03.9 0:06.9 あすは晴れのち曇りで、/気温はきょうより下がる見込みです。
+0:07.5 0:10.4 天気の移り変わりです。/日中は各地で穏やかな晴れが続き、
+0:10.8 0:13.8 夕方以降も、/雨の心配はなさそうです。
+0:14.5 0:17.4 このあと昼過ぎにかけて、/各地で日差したっぷりの晴れ間が広がります。
+0:17.8 0:20.8 夕方以降は雲が出る所もありますが、/雨の心配はほとんどありません。
+0:21.5 0:24.5 最高気温は、東京都心で20度、/高崎では22度の予想です。
+0:25.0 0:27.8 朝晩は冷え込みますので、/脱ぎ着しやすい服装でお出かけください。
+0:28.5 0:31.5 あすは午後から雲が増え、/にわか雨の所もありそうです。
+0:31.8 0:34.8 週の後半は雲の多い日が続き、/日曜日ごろから雨の日が多くなりそうです。
 0:35.5 0:38.5 続いては、天気にまつわる/トピックスをご紹介します。</textarea>
         </div>
       </div>
