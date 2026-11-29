@@ -2191,11 +2191,10 @@ function wxBg(ctx, t) {
   });
   ctx.restore();
 }
-function wxTag(ctx, text, a, textA = 1, wref, px = 56, py = 42, rightAlign = false) {
-  const h = 48;
-  ctx.font = `700 26px ${FONT}`;
+function wxTag(ctx, text, a, textA = 1, wref, px = 56, py = 42, rightAlign = false, fs = 26, h = 48) {
+  ctx.font = `700 ${fs}px ${FONT}`;
   const tw = ctx.measureText(wref || text).width;
-  const w = tw + 64, al = wxClamp(a);
+  const w = tw + Math.round(fs * 2.5), al = wxClamp(a);
   const x = rightAlign ? px - w : px;
   ctx.save();
   ctx.globalAlpha *= al;
@@ -2204,9 +2203,9 @@ function wxTag(ctx, text, a, textA = 1, wref, px = 56, py = 42, rightAlign = fal
   g.addColorStop(0, 'rgba(15, 28, 54, 0.94)');
   g.addColorStop(1, 'rgba(10, 18, 38, 0.96)');
   ctx.fillStyle = g;
-  ctx.beginPath(); ctx.roundRect(x, py, w, h, 3); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x, py, w, h, 4); ctx.fill();
   ctx.globalAlpha *= textA;
-  wxText(ctx, text, x + w / 2, py + h / 2 + 1, 26, '#ffffff', 'center', '700');
+  wxText(ctx, text, x + w / 2, py + h / 2 + 1, fs, '#ffffff', 'center', '700');
   ctx.restore();
 }
 function wxLabel(ctx, x, y, align, jp, en, fs, halo) {
@@ -2286,7 +2285,7 @@ function sceneMap(ctx, lt, t) {
   const sx = rx + 174 - (hw + mw) / 2;
   wxText(ctx, hr, sx, 385, 92, '#ffffff', 'left', '500');
   wxText(ctx, mn, sx + hw + 2, 398, 50, '#ffffff', 'left', '500');
-  wxTag(ctx, 'FORECAST MAP', lt / .45, 1, 'FORECAST MAP', 1860, 868, true);
+  wxTag(ctx, 'FORECAST MAP', lt / .45, 1, 'FORECAST MAP', 1860, 860, true, 34, 58);
 }
 
 /* --- 3: 3時間ごとの天気予報 --- */
@@ -2393,7 +2392,7 @@ function sceneArea(ctx, lt, t) {
     ctx.restore();
   });
   const dd = wxDay(0);
-  wxTag(ctx, 'TODAY  |  ' + dd.md + ' (' + dd.en + ')', lt / .45, 1, 'TODAY  |  00/00 (MON)', 1860, 868, true);
+  wxTag(ctx, 'TODAY  |  ' + dd.md + ' (' + dd.en + ')', lt / .45, 1, 'TODAY  |  00/00 (MON)', 1860, 860, true, 34, 58);
 }
 
 /* --- 5: 週間天気予報 --- */
